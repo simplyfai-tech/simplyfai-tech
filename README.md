@@ -1,28 +1,28 @@
 ## Sasidhar Hari
 
-**Test and validation engineer building agentic AI the way vehicles get released: golden sets, test benches, release gates.**
+**I make AI systems simple to understand and safe to ship.**
 
-Ten years building HIL/SIL benches and the release gates vehicle software passes through, at Ford, Scout Motors and GM, with a patent in ML-based CAN decoding. Now I apply the same discipline to AI agents. Every project below is scored against a golden set, and every number is measured and reproducible from the repo.
+For ten years I decided whether vehicle software was ready to ship: I built the test benches and release gates it had to pass at Ford, Scout Motors and GM, and hold a patent in ML-based CAN decoding. Now I test AI agents the same way. Every project below explains itself in plain English first, and every number in it was measured and can be reproduced from the repo.
 
 ### Projects
 
-| Skill | Project | Measured result |
+| What it does, simply | Project | What we measured |
 |---|---|---|
-| **Agentic AI** | [ai-qa-agent](https://github.com/simplyfai-tech/ai-qa-agent): an LLM test engineer that runs the release gate on a web app ([live demo shop](https://simplyfai-tech.github.io/ai-qa-agent/)) | Found **10/10** injected bugs with **0 false alarms** in 3 of 3 runs, in 9–10 findings. The rule-based scanner also finds 10/10, buried in 36 findings. **Under 1¢** per run. |
-| **Multi-agent orchestration** | [regression-crew](https://github.com/simplyfai-tech/regression-crew): a LangGraph crew that turns fixed bugs into regression tests, proven fail-to-pass on a test bench | **7/12** real cantools bugs vs **3/12** for a single agent. The whole gain came from the bench-feedback retry loop, not from the extra agents. |
-| **MCP server and client** | [secure-gmail-mcp-server](https://github.com/simplyfai-tech/secure-gmail-mcp-server): a least-privilege Gmail MCP server (read and draft only) plus an MCP client agent | 5 tools and no send/delete/forward by design; a 20-case prompt-injection red-team suite with an automated scorer |
-| **Golden evals** | [evalgate](https://github.com/simplyfai-tech/evalgate): a release gate for AI systems (CLI + GitHub Action) | Blocks a retrieval change that **raised the average** but broke 2 golden questions. Shows that 12 cases can't yet prove the crew's 3 → 7 gain (p = 0.125). |
-| **RAG** | [failure-knowledge-copilot](https://github.com/simplyfai-tech/failure-knowledge-copilot): an eval-driven copilot over 1,632 NHTSA and FDA recalls | **hit@5 0.94**, hit@1 0.91 on production models. Plain hybrid search scored *below* dense alone; the reranker fixed it. |
-| **Cloud and AI security** | [agent-blast-radius](https://github.com/simplyfai-tech/agent-blast-radius): what can a compromised AI agent identity reach in Azure? ([live report](https://simplyfai-tech.github.io/agent-blast-radius/)) | Finds a one-hop path from agent to subscription Owner. Least privilege cuts the blast-radius score **44 → 4** and posture findings **27 → 0**. Built while preparing for SC-500. |
+| **Agentic AI:** an AI that checks a website update for bugs before it goes live | [ai-test-engineer](https://github.com/simplyfai-tech/ai-test-engineer) · [demo shop](https://simplyfai-tech.github.io/ai-test-engineer/) | Found all **10 hidden bugs** with **0 false alarms** in every scored run. A rule-based checker found them too, buried in 36 alerts. 1 to 2 cents per run. |
+| **Multi-agent:** a team of AI agents that turns every fixed bug into a test, so it can't come back | [bug-to-test-agents](https://github.com/simplyfai-tech/bug-to-test-agents) | Proven tests for **7 of 12** real bugs, against 3 for a single AI call. The gain came from retrying with the checker's feedback. |
+| **MCP:** lets an AI handle a Gmail inbox, but only ever draft, never send | [gmail-mcp-draft-only](https://github.com/simplyfai-tech/gmail-mcp-draft-only) | 5 safe tools by design, and a 20-email attack test set with an automated scorer. |
+| **Evals:** a checkpoint that decides whether an AI change is safe to ship | [ai-release-gate](https://github.com/simplyfai-tech/ai-release-gate) | Blocks a change that **raised the average** but broke 2 questions that used to work. |
+| **RAG:** ask safety recalls (cars and medical devices) a question, get an answer with sources | [recall-radar](https://github.com/simplyfai-tech/recall-radar) | The right recall is in the top 5 for **94%** of test questions. |
+| **Security:** shows how much damage a hijacked AI agent could do in Azure, then shrinks it | [azure-agent-blast-radius](https://github.com/simplyfai-tech/azure-agent-blast-radius) · [live report](https://simplyfai-tech.github.io/azure-agent-blast-radius/) | Blast-radius score **44 → 4**, security findings **27 → 0**. Built while preparing for SC-500. |
 
 ### How I build
 
-- **Golden set first.** If the baseline aces the eval, the eval is too easy. I found that out the hard way and rewrote it.
-- **A deterministic check outranks the model.** A bench, a scorer or a policy has the final say, never an LLM approving itself.
-- **Least privilege for agents.** Read and draft, not send. Scoped roles, not Contributor "for now".
-- **Observable by default.** Every model call is traced to Langfuse, so any run can be replayed step by step.
-- **Cheapest model that passes the gate.** Most of these results come from Claude Haiku via OpenRouter, for cents.
+- **Test questions first.** Every project has a fixed set of test cases with known answers, hard enough that it can fail.
+- **A strict checker beats the AI's own opinion.** A test bench, a scorer or a rule has the final word.
+- **Least access that works.** Read and draft, not send. Narrow roles, not admin "for now".
+- **Every run is visible.** Each AI call is traced in Langfuse, so any run can be replayed step by step.
+- **Cheapest model that passes.** Most results here come from a small Claude model, for cents.
 
-**Stack:** Python · LangGraph · n8n · Model Context Protocol · Claude / OpenRouter · Langfuse · Postgres + pgvector · Azure (Entra ID, Key Vault, Defender, Sentinel, Azure Policy) · GitHub Actions
+**Tools:** Python · LangGraph · n8n · MCP · Claude via OpenRouter · Langfuse · Postgres + pgvector · Azure security (Entra ID, Key Vault, Defender, Sentinel, Policy) · Docker · GitHub Actions
 
 [LinkedIn](https://www.linkedin.com/in/sasidharhari)
